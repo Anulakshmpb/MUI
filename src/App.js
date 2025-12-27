@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { Box, createTheme, Stack, ThemeProvider } from "@mui/material";
+import Feed from "./Components/Feed";
+import Navbar from "./Components/Navbar";
+import Rightbar from "./Components/Rightbar";
+import Sidebar from "./Components/Sidebar";
+
+import { useState } from "react";
 
 function App() {
+  const [mode, setMode] = useState("light")
+  const [menuOpen, setMenuOpen] = useState(false)
+  const darkTheme = createTheme({
+    palette: {
+      mode: mode
+    }
+  })
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={darkTheme} menuOpen={menuOpen}>
+      <Box bgcolor={"background.default"} color={"text.primary"}>
+        <Navbar setMenuOpen={setMenuOpen} menuOpen={menuOpen} />
+        <Stack direction={"row"} spacing={2} justifyContent={"space-between"}>
+          <Sidebar setMode={setMode} mode={mode} menuOpen={menuOpen} />
+          <Feed />
+          <Rightbar />
+
+        </Stack>
+
+      </Box>
+    </ThemeProvider>
   );
 }
 
